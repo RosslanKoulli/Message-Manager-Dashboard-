@@ -1,0 +1,30 @@
+# Mission Control — Triage Engine Requirements
+# Install with: pip install -r requirements.txt
+
+# ── Non-Generative ML Stack ──────────────────────────────────────────────────
+
+# Sentence embeddings — downloads the 22MB all-MiniLM-L6-v2 model automatically
+sentence-transformers==2.7.0
+
+# Scientific Python stack — numpy for fast vector operations
+numpy==1.26.4
+
+# scikit-learn — for any future Logistic Regression classifier layer
+scikit-learn==1.4.2
+
+# spaCy — grammatical NLP for the signal scorer
+# After install, also run: python -m spacy download en_core_web_sm
+spacy==3.7.4
+
+# ── Generative AI (used only for CRITICAL message enrichment) ────────────────
+anthropic==0.30.0
+
+# ── Web Framework ────────────────────────────────────────────────────────────
+fastapi==0.111.0
+uvicorn[standard]==0.30.1
+
+# ── Utilities ────────────────────────────────────────────────────────────────
+python-dotenv==1.0.1          # Load ANTHROPIC_API_KEY from .env file
+apscheduler==3.10.4           # Background polling scheduler
+psycopg2-binary==2.9.9        # PostgreSQL driver
+redis==5.0.4                  # Optional: for persistent dedup cache

@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Radar — Mission Control</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;1,9..144,300&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ── SIDEBAR OVERLAY (mobile) ──────────────────────── -->
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <!-- ── SIDEBAR ──────────────────────────────────────── -->
+  <aside class="sidebar" id="sidebar" role="navigation" aria-label="Main navigation">
+
+    <div class="sidebar-logo">
+      <div class="logo-mark">
+        <div class="logo-icon">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="8" cy="8" r="3" fill="white"/>
+            <circle cx="8" cy="8" r="6.5" stroke="white" stroke-width="1.5" stroke-dasharray="3 2"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          Radar
+          <span>Mission Control</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">Views</div>
+
+      <button class="nav-item active" data-view="feed">
+        <svg class="icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"/>
+        </svg>
+        Inbox Feed
+        <span class="nav-badge hidden" id="nav-badge">0</span>
+      </button>
+
+      <button class="nav-item" data-view="sources">
+        <svg class="icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" d="M3 5a2 2 0 012-2h10a2 2 0 012 2v8a2 2 0 01-2 2h-2.22l.123.489.804.804A1 1 0 0113 18H7a1 1 0 01-.707-1.707l.804-.804L7.22 15H5a2 2 0 01-2-2V5zm5.771 7H5V5h10v7H8.771z" clip-rule="evenodd"/>
+        </svg>
+        Sources
+      </button>
+
+      <button class="nav-item" data-view="settings">
+        <svg class="icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.532 1.532 0 01-2.286.948c-1.372-.836-2.942.734-2.106 2.106.54.886.061 2.042-.947 2.287-1.561.379-1.561 2.6 0 2.978a1.532 1.532 0 01.947 2.287c-.836 1.372.734 2.942 2.106 2.106a1.532 1.532 0 012.287.947c.379 1.561 2.6 1.561 2.978 0a1.533 1.533 0 012.287-.947c1.372.836 2.942-.734 2.106-2.106a1.533 1.533 0 01.947-2.287c1.561-.379 1.561-2.6 0-2.978a1.532 1.532 0 01-.947-2.287c.836-1.372-.734-2.942-2.106-2.106a1.532 1.532 0 01-2.287-.947zM10 13a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd"/>
+        </svg>
+        Settings
+      </button>
+    </div>
+
+    <div class="sidebar-sources">
+      <div class="nav-label">Sources</div>
+      <div class="source-item">
+        <div class="source-dot" style="background:#2d5be3"></div>
+        📧 Work Email
+        <span class="source-count" id="count-email">—</span>
+      </div>
+      <div class="source-item">
+        <div class="source-dot" style="background:#2196F3"></div>
+        📋 Jira
+        <span class="source-count" id="count-jira">—</span>
+      </div>
+      <div class="source-item">
+        <div class="source-dot" style="background:#7b5ea7"></div>
+        💬 Teams
+        <span class="source-count" id="count-teams">—</span>
+      </div>
+      <div class="source-item">
+        <div class="source-dot" style="background:#e01e5a"></div>
+        💬 Slack
+        <span class="source-count" id="count-slack">—</span>
+      </div>
+      <div class="source-item">
+        <div class="source-dot" style="background:#333"></div>
+        🐙 GitHub
+        <span class="source-count" id="count-github">—</span>
+      </div>
+      <button class="add-source-inline" id="add-source-btn">+ Add Source</button>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="user-chip">
+        <div class="avatar">JD</div>
+        <div>
+          <div class="user-name">Jamie D.</div>
+          <div class="user-role">Engineering Manager</div>
+        </div>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- ── TOPBAR ──────────────────────────────────────── -->
+  <header class="topbar" role="banner">
+    <button class="hamburger" id="hamburger" aria-label="Open navigation menu">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <rect y="2"    width="16" height="1.5" rx="0.75" fill="currentColor"/>
+        <rect y="7.25" width="16" height="1.5" rx="0.75" fill="currentColor"/>
+        <rect y="12.5" width="10" height="1.5" rx="0.75" fill="currentColor"/>
+      </svg>
+    </button>
+
+    <div>
+      <span class="topbar-title" id="greeting">Good morning, Jamie</span>
+      <span class="topbar-date" id="topbar-date"></span>
+    </div>
+
+    <div class="topbar-actions">
+      <button class="btn btn-ghost" id="sync-btn" aria-label="Sync status">
+        <div class="sync-dot" id="sync-dot"></div>
+        <span id="sync-label">Live</span>
+      </button>
+      <button class="btn btn-ghost" data-view="settings">
+        <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path fill-rule="evenodd" d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.532 1.532 0 01-2.286.948c-1.372-.836-2.942.734-2.106 2.106.54.886.061 2.042-.947 2.287-1.561.379-1.561 2.6 0 2.978a1.532 1.532 0 01.947 2.287c-.836 1.372.734 2.942 2.106 2.106a1.532 1.532 0 012.287.947c.379 1.561 2.6 1.561 2.978 0a1.533 1.533 0 012.287-.947c1.372.836 2.942-.734 2.106-2.106a1.533 1.533 0 01.947-2.287c1.561-.379 1.561-2.6 0-2.978a1.532 1.532 0 01-.947-2.287c.836-1.372-.734-2.942-2.106-2.106a1.532 1.532 0 01-2.287-.947zM10 13a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd"/>
+        </svg>
+        <span>Settings</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ── MAIN ──────────────────────────────────────────── -->
+  <main class="main" id="main">
+
+    <!-- ── FEED VIEW ──────────────────────────────────── -->
+    <section id="view-feed" class="view active">
+
+      <!-- Mission Briefing -->
+      <div class="briefing-card">
+        <div>
+          <div class="briefing-label">
+            <div class="briefing-pulse"></div>
+            AI Mission Briefing · <span id="briefing-meta">Updating…</span>
+          </div>
+          <div class="briefing-headline" id="briefing-text">Fetching today's briefing…</div>
+          <div class="briefing-body" id="briefing-body"></div>
+        </div>
+        <div class="briefing-stats">
+          <div>
+            <div class="briefing-stat-num" id="stat-total">—</div>
+            <div class="briefing-stat-label">messages today</div>
+          </div>
+          <div>
+            <div class="briefing-stat-num" id="stat-critical" style="font-size:28px;color:rgba(255,255,255,0.5)">—</div>
+            <div class="briefing-stat-label">need action</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI Row -->
+      <div class="kpi-row">
+        <div class="kpi-card critical" id="kpi-critical" role="button" tabindex="0">
+          <div class="kpi-band-label critical">
+            <div class="band-dot" style="background:var(--critical-dot)"></div>Critical
+          </div>
+          <div class="kpi-number" id="kpi-num-critical">0</div>
+          <div class="kpi-sub">Act immediately</div>
+          <div class="kpi-bar" id="kpi-bar-critical" style="background:var(--critical-dot);width:0%"></div>
+        </div>
+        <div class="kpi-card high" id="kpi-high" role="button" tabindex="0">
+          <div class="kpi-band-label high">
+            <div class="band-dot" style="background:var(--high-dot)"></div>High
+          </div>
+          <div class="kpi-number" id="kpi-num-high">0</div>
+          <div class="kpi-sub">Review today</div>
+          <div class="kpi-bar" id="kpi-bar-high" style="background:var(--high-dot);width:0%"></div>
+        </div>
+        <div class="kpi-card medium" id="kpi-medium" role="button" tabindex="0">
+          <div class="kpi-band-label medium">
+            <div class="band-dot" style="background:var(--medium-dot)"></div>Medium
+          </div>
+          <div class="kpi-number" id="kpi-num-medium">0</div>
+          <div class="kpi-sub">Be aware</div>
+          <div class="kpi-bar" id="kpi-bar-medium" style="background:var(--medium-dot);width:0%"></div>
+        </div>
+        <div class="kpi-card low" id="kpi-low" role="button" tabindex="0">
+          <div class="kpi-band-label low">
+            <div class="band-dot" style="background:var(--low-dot)"></div>Low
+          </div>
+          <div class="kpi-number" id="kpi-num-low">0</div>
+          <div class="kpi-sub">FYI / No action</div>
+          <div class="kpi-bar" id="kpi-bar-low" style="background:var(--low-dot);width:0%"></div>
+        </div>
+      </div>
+
+      <!-- Filter Row -->
+      <div class="filter-row">
+        <span class="filter-label">Filter by:</span>
+        <button class="filter-chip active" data-filter="all">All</button>
+        <button class="filter-chip" data-filter="email">Email</button>
+        <button class="filter-chip" data-filter="jira">Jira</button>
+        <button class="filter-chip" data-filter="teams">Teams</button>
+        <button class="filter-chip" data-filter="slack">Slack</button>
+        <button class="filter-chip" data-filter="github">GitHub</button>
+        <div class="filter-separator"></div>
+        <button class="filter-chip" id="unread-chip">Unread</button>
+        <div class="search-box">
+          <svg width="12" height="12" viewBox="0 0 20 20" fill="currentColor" style="opacity:0.5" aria-hidden="true">
+            <path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd"/>
+          </svg>
+          Search messages…
+        </div>
+      </div>
+
+      <!-- Feed -->
+      <div class="feed-section">
+        <div id="feed-container"></div>
+        <div class="empty-state hidden" id="feed-empty">
+          <div class="empty-icon">✓</div>
+          <p>Nothing here right now.</p>
+          <span>Messages will appear once sources sync.</span>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ── SOURCES VIEW ──────────────────────────────── -->
+    <section id="view-sources" class="view hidden">
+      <div class="view-header">
+        <h2 class="view-title">Connected Sources</h2>
+        <button class="btn btn-primary" id="add-source-btn-2">
+          <svg width="13" height="13" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd"/>
+          </svg>
+          Add Source
+        </button>
+      </div>
+      <div id="sources-list"></div>
+    </section>
+
+    <!-- ── SETTINGS VIEW ─────────────────────────────── -->
+    <section id="view-settings" class="view hidden">
+      <div class="view-header">
+        <h2 class="view-title">Settings</h2>
+      </div>
+
+      <div class="settings-card">
+        <h3 class="settings-heading">VIP Senders</h3>
+        <p class="settings-desc">Messages from these senders are always boosted in priority.</p>
+        <div class="vip-list" id="vip-list"></div>
+        <div class="vip-add-row">
+          <input class="input" id="vip-input" type="email" placeholder="email@company.com" />
+          <button class="btn btn-primary" id="vip-add-btn">Add</button>
+        </div>
+      </div>
+
+      <div class="settings-card">
+        <h3 class="settings-heading">Sync Frequency</h3>
+        <div class="setting-row">
+          <label class="setting-label" for="poll-interval">Poll every</label>
+          <select class="select" id="poll-interval">
+            <option value="2">2 minutes</option>
+            <option value="5" selected>5 minutes</option>
+            <option value="10">10 minutes</option>
+            <option value="30">30 minutes</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="settings-card">
+        <h3 class="settings-heading">Management Style</h3>
+        <p class="settings-desc">Shapes how AI summaries are written for you.</p>
+        <div class="style-options">
+          <button class="style-opt active" data-style="data-driven">Data-driven</button>
+          <button class="style-opt" data-style="delegator">Delegator</button>
+          <button class="style-opt" data-style="hands-on">Hands-on</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ── DETAIL DRAWER ───────────────────────────────────── -->
+<div class="drawer-backdrop hidden" id="drawer-backdrop"></div>
+<aside class="drawer hidden" id="detail-drawer" role="dialog" aria-modal="true" aria-label="Message detail">
+  <div class="drawer-handle"></div>
+  <div class="drawer-inner" id="drawer-content"></div>
+</aside>
+
+<!-- ── ADD SOURCE MODAL ────────────────────────────────── -->
+<div class="modal-backdrop hidden" id="modal-backdrop"></div>
+<div class="modal hidden" id="add-modal" role="dialog" aria-modal="true" aria-label="Add source">
+  <div class="modal-header">
+    <h2 class="modal-title">Add a source</h2>
+    <button class="btn btn-ghost" id="modal-close" aria-label="Close">✕</button>
+  </div>
+  <div class="source-type-grid">
+    <button class="source-type-card" data-type="email">
+      <span class="source-type-icon">📧</span>
+      <span>Email</span>
+      <span class="source-type-sub">IMAP / Outlook</span>
+    </button>
+    <button class="source-type-card" data-type="jira">
+      <span class="source-type-icon">📋</span>
+      <span>Jira</span>
+      <span class="source-type-sub">Atlassian Cloud</span>
+    </button>
+    <button class="source-type-card" data-type="teams">
+      <span class="source-type-icon">💬</span>
+      <span>Teams</span>
+      <span class="source-type-sub">Microsoft 365</span>
+    </button>
+    <button class="source-type-card" data-type="slack">
+      <span class="source-type-icon">💬</span>
+      <span>Slack</span>
+      <span class="source-type-sub">Optional</span>
+    </button>
+    <button class="source-type-card" data-type="github">
+      <span class="source-type-icon">🐙</span>
+      <span>GitHub</span>
+      <span class="source-type-sub">Optional</span>
+    </button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
